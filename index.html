@@ -176,8 +176,7 @@
 <pre class="mermaid">
 flowchart LR
     %% ===== ONGOING =====
-    DH["Hang drywall<br/>3 days"]:::ongoing
-    DTM["Drywall Tape &amp; Mud<br/>4 days"]:::ongoing
+    DTM["Drywall<br/>2 weeks"]:::ongoing
     FURN["Install Furnace<br/>3 days"]:::startnow
     AC["Turn on A/C<br/>3 days"]:::startnow
     BOIL["Install Boiler<br/>1 week"]:::startnow
@@ -212,7 +211,7 @@ flowchart LR
     COO["Certificate of Occupancy<br/>2 weeks"]:::final
 
     %% ===== DEPENDENCIES =====
-    DH --> DTM --> PRIME
+    DTM --> PRIME
     AC --> DELHW
     BOIL --> DELHW
     PRIME --> DELHW
@@ -263,8 +262,7 @@ gantt
     todayMarker off
 
     section Currently Ongoing
-    Hang drywall              :dh,    2026-05-04, 3d
-    Drywall Tape &amp; Mud         :dtm,   after dh, 4d
+    Drywall                   :dtm,   2026-05-04, 14d
 
     section Start Now
     Furnace                   :furn,  2026-05-04, 3d

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>1525 Newcastle - Construction Flow Chart &amp; Timeline</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #1a1a1a;
+    --muted: #555;
+    --accent: #d97706;
+    --border: #e5e5e5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: 22px;
+    margin: 0;
+  }
+  h2 {
+    font-size: 16px;
+    margin: 24px 0 8px;
+    color: var(--ink);
+  }
+  .subtitle {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    margin-bottom: 12px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid;
+    border-radius: 3px;
+  }
+  .sw-startnow { background: #f97316; border-color: #9a3412; }
+  .sw-ongoing { background: #fef3c7; border-color: #d97706; }
+  .sw-mid     { background: #e0e7ff; border-color: #4f46e5; }
+  .sw-late    { background: #f3e8ff; border-color: #9333ea; }
+  .sw-final   { background: #dcfce7; border-color: #16a34a; }
+
+  /* ===== Gantt section colors (match flow chart) ===== */
+  /* Section 0: Currently Ongoing (amber) */
+  .mermaid rect.task0,
+  .mermaid rect.task.task0     { fill: #fef3c7 !important; stroke: #d97706 !important; }
+  .mermaid rect.section0       { fill: #fef3c7 !important; }
+  /* Section 1: Start Now (orange) */
+  .mermaid rect.task1,
+  .mermaid rect.task.task1     { fill: #f97316 !important; stroke: #9a3412 !important; }
+  .mermaid rect.section1       { fill: #fed7aa !important; }
+  /* Section 2: Mid-Stage (indigo) */
+  .mermaid rect.task2,
+  .mermaid rect.task.task2     { fill: #e0e7ff !important; stroke: #4f46e5 !important; }
+  .mermaid rect.section2       { fill: #e0e7ff !important; }
+  /* Section 3: Late-Stage (purple) */
+  .mermaid rect.task3,
+  .mermaid rect.task.task3     { fill: #f3e8ff !important; stroke: #9333ea !important; }
+  .mermaid rect.section3       { fill: #f3e8ff !important; }
+  /* Section 4: Final (green) */
+  .mermaid rect.task4,
+  .mermaid rect.task.task4     { fill: #dcfce7 !important; stroke: #16a34a !important; }
+  .mermaid rect.section4       { fill: #dcfce7 !important; }
+  /* All Gantt task text in black and bold */
+  .mermaid text.taskText,
+  .mermaid text.taskTextOutsideRight,
+  .mermaid text.taskTextOutsideLeft,
+  .mermaid text[class^="taskText"],
+  .mermaid text[class*=" taskText"] {
+    fill: #000 !important;
+    font-weight: 700 !important;
+  }
+  /* Section labels and axis text bold too */
+  .mermaid text.sectionTitle,
+  .mermaid text[class^="sectionTitle"],
+  .mermaid g.tick text,
+  .mermaid .titleText {
+    font-weight: 700 !important;
+  }
+
+  .chart {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+    background: #fafafa;
+    overflow: auto;
+  }
+  .mermaid { text-align: center; }
+
+  .estimates-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 6px 0 12px;
+    font-style: italic;
+  }
+
+  .edit-note {
+    margin-top: 14px;
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px dashed var(--border);
+    padding-top: 8px;
+  }
+  .edit-note code {
+    background: #f1f1f1;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 10.5px;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  /* Print: landscape, fit page */
+  @page {
+    size: Letter landscape;
+    margin: 0.4in;
+  }
+  @media print {
+    body { padding: 0; }
+    .chart { border: none; padding: 0; background: #fff; }
+    .edit-note { display: none; }
+    header { margin-bottom: 8px; }
+    .mermaid svg { max-width: 100% !important; height: auto !important; }
+    h2 { margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>1525 Newcastle &mdash; Construction Flow Chart &amp; Timeline</h1>
+    <div class="subtitle">Tasks, dependencies, and projected schedule</div>
+  </div>
+  <div class="subtitle">Start: May 4, 2026 &middot; Updated: May 2, 2026</div>
+</header>
+
+<h2>Flow Chart &mdash; Tasks &amp; Dependencies</h2>
+
+<div class="legend">
+  <div class="legend-item"><div class="swatch sw-startnow"></div>Start now</div>
+  <div class="legend-item"><div class="swatch sw-ongoing"></div>Ongoing now</div>
+  <div class="legend-item"><div class="swatch sw-mid"></div>Mid-stage finishes</div>
+  <div class="legend-item"><div class="swatch sw-late"></div>Late-stage finishes</div>
+  <div class="legend-item"><div class="swatch sw-final"></div>Final finishes</div>
+</div>
+
+<div class="chart">
+<pre class="mermaid">
+flowchart LR
+    %% ===== ONGOING =====
+    DH["Hang drywall<br/>3 days"]:::ongoing
+    DTM["Drywall Tape &amp; Mud<br/>4 days"]:::ongoing
+    FURN["Install Furnace<br/>3 days"]:::startnow
+    AC["Turn on A/C<br/>3 days"]:::startnow
+    BOIL["Install Boiler<br/>1 week"]:::startnow
+    LIME["Order Limestone<br/>1 week"]:::startnow
+    ADDR["Order Address Stone<br/>1 week"]:::startnow
+    GRADE["Final Grading<br/>1 week"]:::startnow
+    POOL["Install Pool Radiant<br/>1 week"]:::startnow
+
+    %% ===== MID-STAGE =====
+    PRIME["Prime Drywall<br/>1 week"]:::mid
+    DELHW["Deliver Hardwood<br/>2 weeks"]:::mid
+    INSHW["Install Hardwood<br/>4 weeks"]:::mid
+    TILE["Install Tile<br/>4 weeks"]:::mid
+    CASE["Install Casework &amp; Crown<br/>2 weeks"]:::mid
+    DOORS["Install Doors<br/>1 week"]:::mid
+    DRIVE["Pour Driveway &amp; Patio<br/>2 weeks"]:::mid
+
+    %% ===== LATE-STAGE =====
+    CAB["Install Cabinets<br/>4 weeks"]:::late
+    BASE["Install Baseboards<br/>2 weeks"]:::late
+    STAIRS["Install Stairs<br/>2 weeks"]:::late
+    COUNT["Install Stone<br/>1 week"]:::late
+    APPL["Install Appliances<br/>1 week"]:::late
+    PAINT["Paint &amp; Wallpaper<br/>3 weeks"]:::late
+
+    %% ===== FINAL =====
+    PLUMB["Plumbing Fixtures<br/>1 week"]:::final
+    ELEC["Electrical Fixtures<br/>1 week"]:::final
+    CARPET["Install Carpet<br/>1 week"]:::final
+    SHOWER["Install Shower Glass<br/>1 week"]:::final
+    WOOD["Finish Wood<br/>1 week"]:::final
+    COO["Certificate of Occupancy<br/>2 weeks"]:::final
+
+    %% ===== DEPENDENCIES =====
+    DH --> DTM --> PRIME
+    AC --> DELHW
+    BOIL --> DELHW
+    PRIME --> DELHW
+    DELHW --> INSHW
+    AC --> TILE
+    BOIL --> TILE
+    PRIME --> TILE
+    INSHW --> CAB
+    TILE --> CAB
+    PRIME --> CASE
+    PRIME --> DOORS
+    INSHW --> BASE
+    TILE --> BASE
+    INSHW --> STAIRS
+    CAB --> COUNT
+    COUNT --> PAINT
+    COUNT --> APPL
+    WOOD --> COO
+    PAINT --> PLUMB
+    PAINT --> ELEC
+    PAINT --> CARPET
+    PAINT --> SHOWER
+    PLUMB --> WOOD
+    ELEC --> WOOD
+    CARPET --> WOOD
+    SHOWER --> WOOD
+    FURN --> DELHW
+    GRADE --> DRIVE
+
+    classDef startnow fill:#f97316,stroke:#9a3412,stroke-width:2px,color:#fff
+    classDef ongoing fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#000
+    classDef mid     fill:#e0e7ff,stroke:#4f46e5,stroke-width:2px,color:#000
+    classDef late    fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#000
+    classDef final   fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#000
+</pre>
+</div>
+
+<div class="page-break"></div>
+
+<h2>Timeline &mdash; Projected Schedule (Calendar Days)</h2>
+
+<div class="chart">
+<pre class="mermaid">
+gantt
+    title Construction Schedule &mdash; Starting May 4, 2026
+    dateFormat YYYY-MM-DD
+    axisFormat %b %d
+    todayMarker off
+
+    section Currently Ongoing
+    Hang drywall              :dh,    2026-05-04, 3d
+    Drywall Tape &amp; Mud         :dtm,   after dh, 4d
+
+    section Start Now
+    Furnace                   :furn,  2026-05-04, 3d
+    Turn on A/C               :ac,    2026-05-04, 3d
+    Install Boiler            :boil,  2026-05-04, 7d
+    Order Limestone           :lime,  2026-05-04, 7d
+    Order Address Stone       :addr,  2026-05-04, 7d
+    Final Grading             :grade, 2026-05-04, 7d
+    Install Pool Radiant      :pool,  2026-05-04, 7d
+
+    section Mid-Stage
+    Prime Drywall             :prime, after dtm, 7d
+    Deliver Hardwood          :delhw, after ac boil prime furn, 14d
+    Install Hardwood          :inshw, after delhw, 28d
+    Install Tile              :tile,  after ac boil prime, 28d
+    Install Casework &amp; Crown          :case,  after prime, 14d
+    Install Doors             :doors, after prime, 7d
+    Pour Driveway &amp; Patio          :drive, after grade, 14d
+
+    section Late-Stage
+    Install Cabinets          :cab,    after inshw tile, 28d
+    Install Baseboards        :base,   after inshw tile, 14d
+    Install Stairs            :stairs, after inshw, 14d
+    Install Stone               :count,  after cab, 7d
+    Install Appliances        :appl,   after count, 7d
+    Paint &amp; Wallpaper         :paint,  after count, 21d
+
+    section Final Finishes
+    Plumbing Fixtures         :plumb,  after paint, 7d
+    Electrical Fixtures       :elec,   after paint, 7d
+    Install Carpet            :carpet, after paint, 7d
+    Install Shower Glass      :shower, after paint, 7d
+    Finish Wood               :wood,   after plumb elec carpet shower, 7d
+    Certificate of Occupancy  :coo,    after wood, 14d
+</pre>
+</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default',
+    flowchart: {
+      curve: 'basis',
+      nodeSpacing: 35,
+      rankSpacing: 55,
+      htmlLabels: true,
+      useMaxWidth: true
+    },
+    gantt: {
+      barHeight: 18,
+      barGap: 4,
+      topPadding: 40,
+      leftPadding: 140,
+      gridLineStartPadding: 35,
+      fontSize: 11,
+      sectionFontSize: 12,
+      numberSectionStyles: 5,
+      useMaxWidth: true
+    }
+  });
+</script>
+
+</body>
+</html>
